@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_query_runtime_stats
+    description: Staging projection for query_runtime_stats.
+    columns:
+      - name: query_id
+        tests:
+          - not_null
+          - unique
+      - name: executed_at
+        tests:
+          - not_null
+      - name: runtime_score
+        tests:
+          - not_null
+      - name: cost_amount
+        tests:
+          - not_null
+  - name: stg_query_plan_inventory
+    description: Staging projection for query_plan_inventory.
+    columns:
+      - name: plan_id
+        tests:
+          - not_null
+          - unique
+      - name: query_id
+        tests:
+          - not_null
+      - name: captured_at
+        tests:
+          - not_null
+      - name: join_count
+        tests:
+          - not_null
+  - name: stg_query_recommendations
+    description: Staging projection for query_recommendations.
+    columns:
+      - name: recommendation_id
+        tests:
+          - not_null
+          - unique
+      - name: query_id
+        tests:
+          - not_null
+      - name: created_at
+        tests:
+          - not_null
+      - name: expected_saved_amount
+        tests:
+          - not_null
+  - name: fct_sql_tuning_backlog
+    description: Analytics-ready model for the sql-query-optimization-workload demo.
+    columns:
+      - name: business_key
+        tests:
+          - not_null
+      - name: metric_value
+        tests:
+          - not_null
