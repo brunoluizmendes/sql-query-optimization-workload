@@ -1,18 +1,27 @@
--- Example optimization direction for the portfolio:
--- 1. push filters before joins
--- 2. aggregate once, not repeatedly per dashboard widget
--- 3. materialize expensive intermediate results incrementally
+-- Example optimization direction for BigQuery:
+-- 1. enforce partition filters early
+-- 2. pre-aggregate before expensive joins
+-- 3. use approximate distinct counts where precision tradeoffs are acceptable
 
-with filtered_orders as (
-    select customer_id, order_date, gross_amount
-    from analytics.orders
-    where order_date >= current_date - interval '30 day'
+with filtered_events as (
+    select
+        user_pseudo_id,
+        event_date,
+        event_name
+    from `analytics.events_*`
+    where _table_suffix between format_date('%Y%m%d', date_sub(current_date(), interval 30 day))
+      and format_date('%Y%m%d', current_date())
+      and event_name in ('purchase', 'generate_lead')
 ),
-customer_revenue as (
-    select customer_id, sum(gross_amount) as revenue_amount
-    from filtered_orders
-    group by 1
+daily_rollup as (
+    select
+        event_date,
+        event_name,
+        count(*) as event_count,
+        approx_count_distinct(user_pseudo_id) as unique_users
+    from filtered_events
+    group by 1, 2
 )
 select *
-from customer_revenue
-where revenue_amount > 1000
+from daily_rollup
+order by event_date desc, event_count desc

@@ -1,6 +1,6 @@
 import json
 
-from sql_query_optimization.pipeline import PortfolioPipeline
+from bigquery_query_optimization.pipeline import PortfolioPipeline
 
 
 def test_publish_creates_outbox_records(tmp_path):
@@ -12,4 +12,4 @@ def test_publish_creates_outbox_records(tmp_path):
     assert result["published"] > 0
     outbox_path = tmp_path / "artifacts" / "ops" / "outbox.jsonl"
     entries = [json.loads(line) for line in outbox_path.read_text(encoding="utf-8").splitlines()]
-    assert all(entry["target"] == "bigquery.query_tuning_backlog" for entry in entries)
+    assert all(entry["target"] == "bigquery.query_optimization_backlog" for entry in entries)

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "sql-query-optimization-workload"
+name = "bigquery-query-optimization-workload"
 version = "0.1.0"
-description = "SQL tuning portfolio that turns query workload telemetry into an optimization backlog with measurable savings and auditable controls."
+description = "BigQuery optimization portfolio that operationalizes query tuning, cost monitoring, and job telemetry into an auditable backlog."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -22,10 +22,10 @@ dev = [
 ]
 
 [project.scripts]
-sql-query-optimization-workload = "sql_query_optimization.cli:main"
+bigquery-query-optimization-workload = "bigquery_query_optimization.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/sql_query_optimization"]
+packages = ["src/bigquery_query_optimization"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

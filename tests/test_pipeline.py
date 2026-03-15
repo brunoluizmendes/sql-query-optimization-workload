@@ -1,6 +1,6 @@
 import json
 
-from sql_query_optimization.pipeline import PortfolioPipeline
+from bigquery_query_optimization.pipeline import PortfolioPipeline
 
 
 def test_validate_routes_bad_records_to_dead_letter(tmp_path):

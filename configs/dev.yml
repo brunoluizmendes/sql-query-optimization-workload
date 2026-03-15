@@ -1,4 +1,4 @@
-pipeline_name: sql-query-optimization-workload
+pipeline_name: bigquery-query-optimization-workload
 environment: dev
 batch_size: 500
 warehouse_path: artifacts/warehouse/local.duckdb
@@ -10,4 +10,4 @@ schedule:
   cron: "0 * * * *"
   sla_minutes: 30
 publish:
-  target: bigquery.query_tuning_backlog
+  target: bigquery.query_optimization_backlog

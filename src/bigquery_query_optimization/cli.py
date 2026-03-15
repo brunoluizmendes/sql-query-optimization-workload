@@ -6,7 +6,7 @@ from .pipeline import PortfolioPipeline
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="sql-query-optimization-workload")
+    parser = argparse.ArgumentParser(prog="bigquery-query-optimization-workload")
     parser.add_argument("--base-dir", type=Path, default=None)
     subparsers = parser.add_subparsers(dest="command", required=True)
 

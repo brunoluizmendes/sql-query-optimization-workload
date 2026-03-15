@@ -1,5 +1,7 @@
 import hashlib
+import shutil
 import subprocess
+import sys
 import time
 from collections import defaultdict
 from datetime import datetime
@@ -48,6 +50,15 @@ class PortfolioPipeline:
         self.dead_letter_path = self.ops_dir / "dead_letter.jsonl"
         self.outbox_path = self.ops_dir / "outbox.jsonl"
         self.warehouse_dir.mkdir(parents=True, exist_ok=True)
+
+    def _dbt_command(self) -> list[str]:
+        dbt_executable = shutil.which("dbt")
+        if dbt_executable:
+            return [dbt_executable]
+        interpreter_dbt = Path(sys.executable).parent / "dbt"
+        if interpreter_dbt.exists():
+            return [str(interpreter_dbt)]
+        raise FileNotFoundError("dbt executable not found in PATH or current Python environment")
 
     def _begin_run(
         self,
@@ -136,6 +147,8 @@ class PortfolioPipeline:
         context = self._begin_run("ingest", window_start, window_end)
         counts: dict[str, int] = {}
         try:
+            for stale_file in self.raw_dir.glob("*.jsonl"):
+                stale_file.unlink()
             for entity_name, rows in SEED_DATA.items():
                 current_rows = self._window_filter(entity_name, rows, window_start, window_end)
                 write_jsonl(self.raw_dir / f"{entity_name}.jsonl", current_rows)
@@ -204,6 +217,8 @@ class PortfolioPipeline:
         context = self._begin_run("validate")
         summary = {"validated_records": 0, "dead_letters": 0}
         try:
+            for stale_seed in self.runtime_seed_dir.glob("*.csv"):
+                stale_seed.unlink()
             for entity_name in SEED_DATA:
                 rows = read_jsonl(self.raw_dir / f"{entity_name}.jsonl")
                 seen: set[str] = set()
@@ -287,10 +302,11 @@ class PortfolioPipeline:
 
     def transform(self) -> dict[str, str]:
         context = self._begin_run("transform")
+        dbt_base_command = self._dbt_command()
         commands = [
-            ["dbt", "--no-use-colors", "seed", "--profiles-dir", "."],
-            ["dbt", "--no-use-colors", "run", "--profiles-dir", "."],
-            ["dbt", "--no-use-colors", "test", "--profiles-dir", "."],
+            [*dbt_base_command, "--no-use-colors", "seed", "--profiles-dir", "."],
+            [*dbt_base_command, "--no-use-colors", "run", "--profiles-dir", "."],
+            [*dbt_base_command, "--no-use-colors", "test", "--profiles-dir", "."],
         ]
         try:
             output_lines = []

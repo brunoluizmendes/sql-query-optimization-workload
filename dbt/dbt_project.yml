@@ -1,4 +1,4 @@
-name: "sql_query_optimization"
+name: "bigquery_query_optimization"
 version: "1.0.0"
 config-version: 2
 profile: "portfolio_dbt"
@@ -7,7 +7,7 @@ model-paths: ["models"]
 seed-paths: ["runtime_seeds"]
 
 models:
-  sql_query_optimization:
+  bigquery_query_optimization:
     staging:
       +materialized: view
       +schema: staging
@@ -16,5 +16,5 @@ models:
       +schema: analytics
 
 seeds:
-  sql_query_optimization:
+  bigquery_query_optimization:
     +quote_columns: false

@@ -8,14 +8,14 @@ from .models import RetryPolicy
 from .settings import DEFAULT_CONFIG_PATH
 
 DEFAULT_CONFIG: dict[str, Any] = {
-    "pipeline_name": "portfolio-demo",
+    "pipeline_name": "bigquery-query-optimization-workload",
     "environment": "dev",
     "batch_size": 500,
     "warehouse_path": "artifacts/warehouse/local.duckdb",
     "alert_email": "ops@example.com",
     "retry_policy": {"max_attempts": 3, "initial_delay_seconds": 10},
     "schedule": {"cron": "0 * * * *", "sla_minutes": 30},
-    "publish": {"target": "warehouse-sync"},
+    "publish": {"target": "bigquery.query_optimization_backlog"},
 }
 
 

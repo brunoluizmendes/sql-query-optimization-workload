@@ -10,8 +10,8 @@ PYTHON ?= python3
         test:
 	$(PYTHON) -m pytest
 
-        demo:
-	$(PYTHON) -m sql_query_optimization demo
+demo:
+	$(PYTHON) -m bigquery_query_optimization demo
 
         dbt-run:
 	cd dbt && dbt seed --profiles-dir . && dbt run --profiles-dir . && dbt test --profiles-dir .

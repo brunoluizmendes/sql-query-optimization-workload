@@ -1,46 +1,46 @@
 version: 2
 
 models:
-  - name: stg_query_runtime_stats
-    description: Staging projection for query_runtime_stats.
+  - name: stg_bigquery_job_runtime_stats
+    description: Staging projection for BigQuery job runtime telemetry.
     columns:
-      - name: query_id
+      - name: job_id
         tests:
           - not_null
           - unique
       - name: executed_at
         tests:
           - not_null
-      - name: runtime_score
+      - name: bytes_processed_gb
         tests:
           - not_null
       - name: cost_amount
         tests:
           - not_null
-  - name: stg_query_plan_inventory
-    description: Staging projection for query_plan_inventory.
+  - name: stg_bigquery_job_metadata
+    description: Staging projection for BigQuery job metadata and statement context.
     columns:
-      - name: plan_id
+      - name: job_id
         tests:
           - not_null
           - unique
-      - name: query_id
+      - name: project_id
         tests:
           - not_null
       - name: captured_at
         tests:
           - not_null
-      - name: join_count
+      - name: statement_type
         tests:
           - not_null
-  - name: stg_query_recommendations
-    description: Staging projection for query_recommendations.
+  - name: stg_bigquery_optimization_recommendations
+    description: Staging projection for BigQuery optimization recommendations.
     columns:
       - name: recommendation_id
         tests:
           - not_null
           - unique
-      - name: query_id
+      - name: job_id
         tests:
           - not_null
       - name: created_at
@@ -49,8 +49,8 @@ models:
       - name: expected_saved_amount
         tests:
           - not_null
-  - name: fct_sql_tuning_backlog
-    description: Analytics-ready model for the sql-query-optimization-workload demo.
+  - name: fct_bigquery_query_optimization_backlog
+    description: Analytics-ready backlog for BigQuery cost, bytes processed, and job optimization opportunities.
     columns:
       - name: business_key
         tests:
